@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan di Negeri Morfologi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #A78BFA;
+      --purple-deep: #7C3AED;
+      --purple-lip: #5B21B6;
+      --purple-soft: #EDE9FE;
+      --sky: #7DD3FC;
+      --sky-lip: #0284C7;
+      --sky-soft: #E0F2FE;
+      --yellow: #FDE68A;
+      --yellow-deep: #D97706;
+      --mint: #86EFAC;
+      --mint-deep: #15803D;
+      --mint-soft: #DCFCE7;
+      --pink: #FDA4AF;
+      --pink-deep: #E11D48;
+      --pink-soft: #FFE4E6;
+      --white: #FFFFFF;
+      --text: #334155;
+      --text-muted: #64748B;
+      --bg: #F5F3FF;
+      --shadow: 0 12px 30px rgba(51, 65, 85, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #BAE6FD 0%, var(--bg) 48%, var(--purple-soft) 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Storybook Sky Ornaments */
+    .sky-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-chip {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(167, 139, 250, 0.35);
+      color: var(--purple-deep);
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.10);
+      animation: floatBob 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    .font-title { font-family: 'Fredoka', sans-serif; font-weight: 700; }
+    .font-ui { font-family: 'Baloo 2', sans-serif; font-weight: 600; }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 28px;
+      border: 3px solid var(--purple-soft);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow);
+      border: 2px solid var(--white);
+      color: var(--text);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.18);
+    }
+
+    /* 3D Chunky Game Buttons */
+    .btn {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 1.03rem;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 24px;
+      padding: 13px 20px;
+      min-height: 50px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.16s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--purple-deep);
+      color: var(--white);
+      box-shadow: 0 5px 0 var(--purple-lip), 0 10px 18px rgba(124, 58, 237, 0.22);
+    }
+    .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--purple-lip); }
+
+    .btn-sky {
+      background: var(--sky);
+      color: var(--text);
+      box-shadow: 0 5px 0 var(--sky-lip), 0 8px 16px rgba(2, 132, 199, 0.16);
+    }
+    .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 var(--sky-lip); }
+
+    .btn-mint {
+      background: var(--mint);
+      color: var(--text);
+      box-shadow: 0 5px 0 var(--mint-deep), 0 8px 16px rgba(21, 128, 61, 0.16);
+    }
+    .btn-mint:active:not(:disabled) { box-shadow: 0 1px 0 var(--mint-deep); }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--text);
+      box-shadow: 0 5px 0 var(--yellow-deep), 0 8px 16px rgba(217, 119, 6, 0.18);
+    }
+    .btn-yellow:active:not(:disabled) { box-shadow: 0 1px 0 var(--yellow-deep); }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--purple-deep);
+      border: 2px solid var(--purple);
+      box-shadow: 0 4px 0 var(--purple);
+    }
+    .btn-outline:active:not(:disabled) { box-shadow: 0 1px 0 var(--purple); }
+
+    /* MENU */
+    .menu-container {
+      text-align: center;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+      color: var(--purple-deep);
+      line-height: 1.18;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+    }
+
+    .hero-scene {
+      width: 100%;
+      background: var(--white);
+      border-radius: 30px;
+      border: 3px solid var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding-bottom: 16px;
+      position: relative;
+    }
+
+    .hero-svg-wrap {
+      width: 100%;
+      background: linear-gradient(180deg, #7DD3FC 0%, #E0F2FE 55%, #DCFCE7 100%);
+      padding: 14px 14px 0;
+      position: relative;
+    }
+
+    .pack-pill-overlay {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(124, 58, 237, 0.92);
+      color: var(--yellow);
+      border: 2px solid var(--white);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .hero-caption {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .menu-buttons {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .menu-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* SUB-SCREENS */
+    .sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sub-header h2 {
+      font-size: 1.55rem;
+      color: var(--purple-deep);
+    }
+
+    .rule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .rule-item {
+      background: var(--white);
+      border-radius: 18px;
+      border: 2px solid var(--purple-soft);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(51, 65, 85, 0.06);
+    }
+
+    .rule-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .topic-chip {
+      padding: 8px 14px;
+      border-radius: 16px;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* TEACHER STUDIO */
+    .pack-option {
+      border: 2px solid #E2E8F0;
+      background: #F8FAFC;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pack-option.selected {
+      background: var(--purple-soft);
+      border-color: var(--purple-deep);
+    }
+
+    .pack-option.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .teacher-q-item {
+      background: #FAF5FF;
+      border: 2px solid rgba(167, 139, 250, 0.45);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-action-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .form-input {
+      width: 100%;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.98rem;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid #CBD5E1;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--purple-deep);
+    }
+
+    .correct-picker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .correct-pill {
+      height: 44px;
+      border-radius: 14px;
+      border: 2px solid var(--purple);
+      background: var(--purple-soft);
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .correct-pill.active {
+      background: var(--mint);
+      border-color: var(--mint-deep);
+      color: var(--mint-deep);
+    }
+
+    /* GAME HUD */
+    .game-hud {
+      background: linear-gradient(90deg, #EDE9FE 0%, #E0F2FE 55%, #FEF9C3 100%);
+      border: 3px solid var(--white);
+      border-radius: 26px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sound-toggle-btn {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      border-radius: 999px;
+      padding: 6px 13px;
+      min-height: 40px;
+      border: 2px solid var(--white);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 10px rgba(51, 65, 85, 0.12);
+      transition: transform 0.12s ease;
+    }
+    .sound-toggle-btn.on { background: var(--mint-soft); color: var(--mint-deep); border-color: var(--mint); }
+    .sound-toggle-btn.off { background: var(--pink-soft); color: var(--pink-deep); border-color: var(--pink); }
+    .sound-toggle-btn:active { transform: translateY(2px); }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1.5px solid rgba(51, 65, 85, 0.12);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--purple-soft);
+      border: 1.5px solid rgba(167, 139, 250, 0.45);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--purple-deep), var(--mint-deep));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    /* ADVENTURE MAP */
+    .map-wrapper {
+      position: relative;
+      background: linear-gradient(180deg, #38BDF8 0%, #7DD3FC 17%, #FEF08A 34%, #86EFAC 58%, #4ADE80 100%);
+      border: 3px solid var(--white);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 18px 10px 26px;
+      overflow: hidden;
+    }
+
+    .map-canvas {
+      position: relative;
+      width: 100%;
+    }
+
+    .map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .castle-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: 24px;
+      border: 3px solid var(--white);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+      text-align: center;
+      z-index: 5;
+      white-space: nowrap;
+    }
+
+    .map-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 6;
+      width: 118px;
+    }
+
+    .node-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 3px solid var(--white);
+      background: #C4B5FD;
+      color: var(--purple-deep);
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      cursor: default;
+      box-shadow: 0 5px 0 #8B5CF6, 0 8px 14px rgba(51, 65, 85, 0.18);
+      transition: transform 0.2s ease;
+    }
+
+    .node-btn.active {
+      background: var(--yellow);
+      border-color: var(--purple-deep);
+      color: var(--purple-deep);
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--yellow-deep), 0 0 0 8px rgba(167, 139, 250, 0.28);
+      animation: pulseNode 1.4s infinite ease-in-out;
+    }
+
+    .node-btn.completed {
+      background: var(--mint);
+      border-color: var(--white);
+      color: var(--mint-deep);
+      box-shadow: 0 5px 0 var(--mint-deep), 0 6px 12px rgba(21, 128, 61, 0.2);
+    }
+
+    @keyframes pulseNode {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+
+    .node-label {
+      margin-top: 8px;
+      background: #E0F2FE;
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      max-width: 115px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .node-btn.completed + .node-label {
+      background: var(--mint-soft);
+      color: var(--mint-deep);
+    }
+
+    .node-btn.active + .node-label {
+      background: var(--purple-deep);
+      color: var(--white);
+    }
+
+    .explorer-sprite {
+      position: absolute;
+      transform: translate(-50%, -95%);
+      z-index: 10;
+      transition: left 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .explorer-sprite.walking { animation: walkBob 0.35s infinite alternate ease-in-out; }
+    .explorer-sprite.happy { animation: celebrateJump 0.45s ease 2; }
+    .explorer-sprite.sad { animation: sadShake 0.4s ease; }
+
+    @keyframes walkBob {
+      from { transform: translate(-50%, -95%) translateY(0) rotate(-3deg); }
+      to { transform: translate(-50%, -95%) translateY(-10px) rotate(3deg); }
+    }
+    @keyframes celebrateJump {
+      0%, 100% { transform: translate(-50%, -95%) translateY(0); }
+      50% { transform: translate(-50%, -95%) translateY(-16px) scale(1.06); }
+    }
+    @keyframes sadShake {
+      0%, 100% { transform: translate(-50%, -95%) translateX(0); }
+      25% { transform: translate(-50%, -95%) translateX(-8px); }
+      75% { transform: translate(-50%, -95%) translateX(8px); }
+    }
+
+    .explorer-tag {
+      background: var(--white);
+      color: var(--purple-deep);
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 1px 8px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .map-footer-cta {
+      position: sticky;
+      bottom: 12px;
+      z-index: 18;
+      margin-top: 12px;
+      background: linear-gradient(90deg, #FEF9C3 0%, #FFFFFF 50%, #EDE9FE 100%);
+      border: 2.5px solid var(--purple);
+      border-radius: 24px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(51, 65, 85, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; animation: fadeSlide 0.2s ease; }
+
+    .modal-card {
+      background: var(--white);
+      border: 3px solid var(--purple-soft);
+      border-radius: 30px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+    }
+
+    #quizModal .modal-card {
+      padding: 0;
+      border: 3px solid var(--yellow);
+      background: linear-gradient(180deg, #EDE9FE 0%, #E0F2FE 55%, #FEF9C3 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-banner-header {
+      background: linear-gradient(90deg, #7C3AED 0%, #6366F1 55%, #0284C7 100%);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-body-scroll {
+      padding: 20px;
+      overflow-y: auto;
+      max-height: calc(90vh - 64px);
+    }
+
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);
+      border: 2px solid var(--purple);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.10);
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--purple-soft);
+      border: 2.5px solid rgba(167, 139, 250, 0.65);
+      border-radius: 20px;
+      padding: 12px 14px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 3px 8px rgba(51, 65, 85, 0.08);
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+
+    .option-btn:nth-child(1) { background: #EDE9FE; border-color: #A78BFA; }
+    .option-btn:nth-child(2) { background: #E0F2FE; border-color: #38BDF8; }
+    .option-btn:nth-child(3) { background: #FEF9C3; border-color: #FBBF24; }
+    .option-btn:nth-child(4) { background: #DCFCE7; border-color: #4ADE80; }
+
+    .option-btn:nth-child(1) .option-letter { background: #7C3AED; }
+    .option-btn:nth-child(2) .option-letter { background: #0284C7; }
+    .option-btn:nth-child(3) .option-letter { background: #D97706; }
+    .option-btn:nth-child(4) .option-letter { background: #15803D; }
+
+    .option-btn:hover:not(:disabled) { transform: translateX(4px) scale(1.01); }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.correct { background: #86EFAC !important; border-color: #15803D !important; }
+    .option-btn.wrong { background: #FDA4AF !important; border-color: #E11D48 !important; }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--purple-deep);
+      border: 2px solid var(--white);
+      color: var(--white);
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .option-letter { background: var(--mint-deep) !important; }
+    .option-btn.wrong .option-letter { background: var(--pink-deep) !important; }
+
+    .feedback-box {
+      margin-top: 16px;
+      border-radius: 20px;
+      padding: 14px;
+      border: 2px solid transparent;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; animation: fadeSlide 0.22s ease; }
+    .feedback-box.correct { background: var(--mint-soft); border-color: var(--mint-deep); }
+    .feedback-box.wrong { background: var(--pink-soft); border-color: var(--pink-deep); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .stat-card {
+      border-radius: 22px;
+      padding: 14px 10px;
+      text-align: center;
+      border: 2px solid rgba(51, 65, 85, 0.08);
+    }
+
+    .stat-card .val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.75rem;
+      color: var(--text);
+    }
+
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 60;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0.2; }
+    }
+
+    /* CHARACTER SELECTION */
+    .char-preview-card {
+      background: linear-gradient(135deg, #F5F3FF, #E0F2FE);
+      border: 2px solid var(--purple-soft);
+      border-radius: 26px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .char-preview-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 4px solid var(--yellow-deep);
+      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.14);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-card {
+      background: var(--white);
+      border: 3px solid var(--purple-soft);
+      border-radius: 24px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .avatar-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple);
+    }
+
+    .avatar-card.selected {
+      background: linear-gradient(180deg, #FEF9C3 0%, #FFFFFF 100%);
+      border-color: var(--purple-deep);
+      box-shadow: 0 10px 20px rgba(124, 58, 237, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .avatar-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--sky-soft);
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(51, 65, 85, 0.08);
+    }
+
+    .avatar-card.selected .avatar-circle {
+      background: var(--yellow);
+      border-color: var(--yellow-deep);
+    }
+
+    .gender-badge {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .gender-badge.boy { background: var(--sky-soft); color: #0369A1; }
+    .gender-badge.girl { background: var(--pink-soft); color: var(--pink-deep); }
+
+    /* CHAMPION TROPHY ANIMATION */
+    .victory-stage {
+      position: relative;
+      height: 205px;
+      margin: 4px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 26px;
+      background: radial-gradient(circle at center, #FEF3C7 0%, #F5F3FF 68%, transparent 100%);
+    }
+
+    .sunburst-ring {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(253, 230, 138, 0.72) 0deg 15deg,
+        rgba(255, 255, 255, 0) 15deg 30deg
+      );
+      animation: spinRays 11s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinRays {
+      to { transform: rotate(360deg); }
+    }
+
+    .champion-duo {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .trophy-emblem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: trophyPop 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) both, trophyBob 2.2s ease-in-out 0.7s infinite;
+    }
+
+    .trophy-badge-pill {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.35);
+      margin-top: -4px;
+    }
+
+    .champion-sparkle {
+      position: absolute;
+      font-size: 1.35rem;
+      z-index: 3;
+      animation: twinkle 1.6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes trophyPop {
+      0% { transform: scale(0.25) rotate(-14deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes trophyBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+
+    @keyframes twinkle {
+      0% { transform: scale(0.8) rotate(-8deg); opacity: 0.55; }
+      100% { transform: scale(1.22) rotate(10deg); opacity: 1; }
+    }
+
+    @media (max-width: 560px) {
+      .menu-row { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .map-footer-cta { flex-direction: column; align-items: stretch; text-align: center; }
+      .char-preview-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-decor">
+    <span class="floating-chip" style="top: 8%; left: 6%;">ber- + main</span>
+    <span class="floating-chip" style="top: 15%; right: 7%; animation-delay: 1.2s;">-em- (sisipan)</span>
+    <span class="floating-chip" style="bottom: 14%; left: 5%; animation-delay: 2.1s;">rumah-rumah</span>
+    <span class="floating-chip" style="bottom: 18%; right: 6%; animation-delay: 0.7s;">-kan</span>
+  </div>
+  <div id="confettiLayer" class="confetti-container"></div>
+
+  <main class="app-shell">
+    <!-- 1. MENU UTAMA -->
+    <section id="screenMenu" class="screen active menu-container">
+      <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span class="pill-badge">✨ Game Edukasi Bahasa Indonesia</span>
+        <button id="menuSoundBtn" class="sound-toggle-btn on" onclick="toggleSound()">🔊 Suara Aktif</button>
+      </div>
+      <h1 class="font-title hero-title">PETUALANGAN DI NEGERI MORFOLOGI</h1>
+      <p class="font-ui hero-subtitle">“Jelajahi Dunia Kata, Temukan Rahasia Morfologi!”</p>
+
+      <div class="hero-scene">
+        <div class="hero-svg-wrap">
+          <span id="menuPackBadge" class="pack-pill-overlay">Soal Bawaan • 10 Soal</span>
+          <svg viewBox="0 0 640 240" width="100%" aria-label="Ilustrasi Negeri Morfologi dan Karakter Penjelajah">
+            <path d="M90 220 A230 165 0 0 1 550 220" fill="none" stroke="#FDA4AF" stroke-width="10" opacity="0.35"/>
+            <path d="M110 220 A210 148 0 0 1 530 220" fill="none" stroke="#FDE68A" stroke-width="10" opacity="0.45"/>
+            <path d="M130 220 A190 132 0 0 1 510 220" fill="none" stroke="#86EFAC" stroke-width="10" opacity="0.35"/>
+            <g fill="#FFFFFF" opacity="0.92">
+              <circle cx="95" cy="48" r="22"/><circle cx="120" cy="42" r="28"/><circle cx="145" cy="48" r="20"/>
+              <circle cx="515" cy="44" r="20"/><circle cx="540" cy="38" r="26"/><circle cx="565" cy="46" r="18"/>
+            </g>
+            <ellipse cx="180" cy="230" rx="230" ry="68" fill="#86EFAC"/>
+            <ellipse cx="470" cy="230" rx="240" ry="78" fill="#4ADE80" opacity="0.65"/>
+            <path d="M90 225 Q220 175 310 190 T510 135" fill="none" stroke="#C4B5FD" stroke-width="26" stroke-linecap="round"/>
+            <path d="M90 225 Q220 175 310 190 T510 135" fill="none" stroke="#FAF5FF" stroke-width="16" stroke-linecap="round"/>
+            <g transform="translate(455,40)">
+              <rect x="20" y="55" width="90" height="65" rx="8" fill="#A78BFA"/>
+              <rect x="6" y="42" width="26" height="78" rx="6" fill="#C4B5FD"/>
+              <rect x="98" y="42" width="26" height="78" rx="6" fill="#C4B5FD"/>
+              <rect x="46" y="25" width="38" height="95" rx="6" fill="#7C3AED"/>
+              <polygon points="3,44 19,16 35,44" fill="#FDE68A"/>
+              <polygon points="95,44 111,16 127,44" fill="#FDE68A"/>
+              <polygon points="42,27 65,0 88,27" fill="#FDA4AF"/>
+              <path d="M53 120 V90 A12 12 0 0 1 77 90 V120 Z" fill="#FDE68A"/>
+              <rect x="64" y="-12" width="3" height="14" fill="#334155"/>
+              <polygon points="67,-12 85,-6 67,0" fill="#FDE68A"/>
+            </g>
+            <g transform="translate(105,112)">
+              <rect x="10" y="50" width="18" height="26" rx="6" fill="#B45309"/>
+              <rect x="22" y="46" width="34" height="32" rx="10" fill="#A78BFA"/>
+              <rect x="24" y="44" width="30" height="9" rx="4" fill="#86EFAC"/>
+              <circle cx="39" cy="30" r="19" fill="#FDE2C4"/>
+              <circle cx="32" cy="29" r="3" fill="#334155"/>
+              <circle cx="46" cy="29" r="3" fill="#334155"/>
+              <path d="M33 36 Q39 42 45 36" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M18 18 A21 16 0 0 1 60 18 Z" fill="#FDE68A"/>
+              <ellipse cx="39" cy="18" rx="27" ry="5" fill="#D97706"/>
+              <rect x="25" y="76" width="11" height="10" rx="4" fill="#78350F"/>
+              <rect x="42" y="76" width="11" height="10" rx="4" fill="#78350F"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-caption">
+          <span class="font-ui" style="color: var(--purple-deep); font-size: 1.05rem;">🧭 Raka si Penjelajah Kata</span>
+          <span id="menuChallengeCountText" style="color: var(--text-muted); font-size: 0.92rem;">• 10 Tantangan menuju Kastel Morfologi</span>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btnStart" class="btn btn-primary" onclick="openCharacterSelect()">▶ MULAI PETUALANGAN</button>
+        <div class="menu-row">
+          <button id="btnGuide" class="btn btn-sky" onclick="showScreen('screenGuide')">❓ PETUNJUK</button>
+          <button id="btnAbout" class="btn btn-mint" onclick="showScreen('screenAbout')">📘 TENTANG GAME</button>
+        </div>
+        <button id="btnTeacher" class="btn btn-yellow" onclick="openTeacherStudio()">👩‍🏫 MODE GURU (BUAT SOAL)</button>
+      </div>
+    </section>
+
+    <!-- 1B. HALAMAN PILIH KARAKTER -->
+    <section id="screenCharSelect" class="screen">
+      <div class="sub-header">
+        <button class="btn btn-outline" style="padding: 8px 16px; min-height: 44px;" onclick="showScreen('screenMenu')">← KEMBALI</button>
+        <h2 class="font-title">PILIH KARAKTER</h2>
+      </div>
+
+      <div class="card" style="margin-bottom: 14px;">
+        <div class="char-preview-card">
+          <div class="char-preview-circle" id="charPreviewAvatar"></div>
+          <div style="flex: 1;">
+            <span class="pill-badge" style="background: var(--yellow); font-size: 0.82rem; margin-bottom: 6px;">🧭 Siap Menjelajah!</span>
+            <h3 class="font-title" id="charPreviewName" style="color: var(--purple-deep); font-size: 1.5rem;">Raka</h3>
+            <p id="charPreviewTagline" style="font-size: 0.92rem; color: var(--text-muted);">Penjelajah Topi Safari • Cowok</p>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="charNameInput">Nama Petualangmu</label>
+          <input id="charNameInput" class="form-input" maxlength="18" placeholder="Masukkan nama karaktermu..." oninput="onCharacterNameInput(this.value)" />
+        </div>
+
+        <label style="display: block; font-family: 'Baloo 2', sans-serif; color: var(--purple-deep); margin-bottom: 8px; font-size: 1rem;">Pilih Ikon Karakter (2 Cowok • 2 Cewek)</label>
+        <div id="avatarGrid" class="avatar-grid"></div>
+
+        <div class="menu-row">
+          <button class="btn btn-outline" onclick="showScreen('screenMenu')">KEMBALI</button>
+          <button id="btnConfirmChar" class="btn btn-primary" onclick="confirmCharacterAndStart()">🚀 BERANGKAT SEKARANG!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN PETUNJUK -->
+    <section id="screenGuide" class="screen">
+      <div class="sub-header">
+        <button class="btn btn-outline" style="padding: 8px 16px; min-height: 44px;" onclick="showScreen('screenMenu')">← KEMBALI</button>
+        <h2 class="font-title">PETUNJUK</h2>
+      </div>
+      <div class="rule-list" id="guideList"></div>
+      <div class="menu-row">
+        <button class="btn btn-outline" onclick="showScreen('screenMenu')">KEMBALI</button>
+        <button class="btn btn-primary" onclick="openCharacterSelect()">▶ MULAI BERMAIN</button>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN TENTANG GAME -->
+    <section id="screenAbout" class="screen">
+      <div class="sub-header">
+        <button class="btn btn-outline" style="padding: 8px 16px; min-height: 44px;" onclick="showScreen('screenMenu')">← KEMBALI</button>
+        <h2 class="font-title">TENTANG GAME</h2>
+      </div>
+      <div class="card" style="margin-bottom: 16px;">
+        <h3 class="font-title" style="color: var(--purple-deep); font-size: 1.45rem; margin-bottom: 8px;">Petualangan di Negeri Morfologi</h3>
+        <p>“Game edukasi ini dirancang untuk membantu peserta didik memahami pembentukan kata dan morfem dalam Bahasa Indonesia melalui kegiatan bermain dan menjawab tantangan interaktif.”</p>
+      </div>
+      <div class="card" style="margin-bottom: 18px;">
+        <h3 class="font-ui" style="color: var(--purple-deep); font-size: 1.2rem;">Materi Pembelajaran:</h3>
+        <div class="topic-chips">
+          <span class="topic-chip" style="background: var(--purple-soft); color: var(--purple-deep);">Morfologi</span>
+          <span class="topic-chip" style="background: var(--sky-soft); color: #0284C7;">Morfem</span>
+          <span class="topic-chip" style="background: var(--yellow); color: var(--yellow-deep);">Afiksasi</span>
+          <span class="topic-chip" style="background: var(--mint-soft); color: var(--mint-deep);">Reduplikasi</span>
+          <span class="topic-chip" style="background: var(--pink-soft); color: var(--pink-deep);">Komposisi</span>
+          <span class="topic-chip" style="background: var(--purple-soft); color: var(--purple-deep);">Abreviasi</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="showScreen('screenMenu')">KEMBALI</button>
+    </section>
+
+    <!-- 4. HALAMAN MODE GURU (STUDIO SOAL) -->
+    <section id="screenTeacher" class="screen">
+      <div class="sub-header">
+        <button class="btn btn-outline" style="padding: 8px 16px; min-height: 44px;" onclick="showScreen('screenMenu')">← KEMBALI</button>
+        <h2 class="font-title">STUDIO SOAL GURU</h2>
+      </div>
+
+      <div class="card" style="margin-bottom: 14px;">
+        <h3 class="font-ui" style="color: var(--purple-deep); font-size: 1.15rem; margin-bottom: 10px;">1. Pilih Paket Soal yang Dimainkan</h3>
+        <div id="packOptions" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+          <h3 class="font-ui" style="color: var(--purple-deep); font-size: 1.15rem;">2. Soal Buatan Guru (<span id="customCountLabel">0</span>)</h3>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-sky" style="min-height: 40px; padding: 6px 12px; font-size: 0.88rem;" onclick="exportCustomQuestions()">⬇ Ekspor JSON</button>
+            <label class="btn btn-mint" style="min-height: 40px; padding: 6px 12px; font-size: 0.88rem; margin: 0;">
+              ⬆ Impor JSON
+              <input type="file" accept=".json" style="display: none;" onchange="importCustomQuestions(event)" />
+            </label>
+          </div>
+        </div>
+        <div id="teacherQuestionsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+
+      <div class="menu-row">
+        <button class="btn btn-yellow" onclick="openQuestionEditor(-1)">➕ TAMBAH SOAL BARU</button>
+        <button class="btn btn-primary" onclick="openCharacterSelect()">▶ MAINKAN SEKARANG</button>
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN PERMAINAN -->
+    <section id="screenGame" class="screen">
+      <header class="game-hud">
+        <div class="hud-top">
+          <span class="font-ui" style="color: var(--purple-deep); font-size: 1.1rem;">Petualangan di Negeri Morfologi</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button id="hudSoundBtn" class="sound-toggle-btn on" onclick="toggleSound()" aria-label="Toggle Suara">🔊</button>
+            <button id="btnPause" class="btn btn-outline" style="padding: 6px 14px; min-height: 44px;" onclick="pauseGame()">⏸ JEDA</button>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <span class="stat-pill" style="background: var(--yellow);">⭐ Skor: <span id="hudScore">0</span></span>
+          <span class="stat-pill" style="background: var(--pink-soft);" id="hudLives">❤️❤️❤️</span>
+          <span class="font-ui" style="color: var(--purple-deep);" id="hudProgressText">Tantangan 1 dari 10</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="map-wrapper">
+        <div class="map-canvas" id="mapCanvas">
+          <svg id="mapSvg" class="map-svg" preserveAspectRatio="none"></svg>
+
+          <div class="castle-banner">
+            <div class="font-title" style="font-size: 1.15rem;">🏰 Kastel Morfologi</div>
+            <div class="font-ui" style="font-size: 0.78rem; color: var(--yellow);">Tujuan Akhir Petualangan</div>
+          </div>
+
+          <div id="nodesLayer"></div>
+
+          <!-- Karakter Pemain Tunggal -->
+          <div id="explorerSprite" class="explorer-sprite" style="left: 29%; top: 90%;">
+            <div id="explorerSvgWrap"></div>
+            <span class="explorer-tag" id="explorerTagName">Raka</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-footer-cta">
+        <div>
+          <div class="font-ui" style="color: var(--purple-deep); font-size: 1.05rem;" id="footerChallengeTitle">Tantangan 1: Pengertian Morfologi</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted);">Ketuk titik tanda tanya (?) atau tombol Buka Tantangan</div>
+        </div>
+        <button id="btnOpenChallenge" class="btn btn-primary" onclick="openCurrentChallenge()">BUKA TANTANGAN</button>
+      </div>
+    </section>
+
+    <!-- 6. HALAMAN KEMENANGAN -->
+    <section id="screenVictory" class="screen">
+      <div class="card" style="text-align: center;">
+        <div class="victory-stage">
+          <div class="sunburst-ring"></div>
+          <span class="champion-sparkle" style="top: 16px; left: 20%;">✨</span>
+          <span class="champion-sparkle" style="top: 22px; right: 20%; animation-delay: 0.4s;">🌟</span>
+          <span class="champion-sparkle" style="bottom: 24px; left: 16%; animation-delay: 0.8s;">🎉</span>
+          <span class="champion-sparkle" style="bottom: 20px; right: 17%; animation-delay: 0.2s;">✨</span>
+          <div class="champion-duo">
+            <div class="trophy-emblem">
+              <svg viewBox="0 0 90 96" width="88" height="94" aria-label="Piala Juara Negeri Morfologi">
+                <path d="M22 22 C10 22 8 42 22 46" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+                <path d="M68 22 C80 22 82 42 68 46" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+                <path d="M22 14 H68 V40 C68 54 57 64 45 64 C33 64 22 54 22 40 Z" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+                <path d="M28 20 H40 V42 C40 48 34 52 28 44 Z" fill="#FEF3C7" opacity="0.65"/>
+                <polygon points="45,23 48,31 57,31 50,36 53,45 45,40 37,45 40,36 33,31 42,31" fill="#FFFFFF"/>
+                <rect x="39" y="64" width="12" height="14" fill="#D97706"/>
+                <rect x="27" y="76" width="36" height="12" rx="5" fill="#92400E"/>
+                <rect x="32" y="79" width="26" height="5" rx="2" fill="#FDE68A"/>
+              </svg>
+              <span class="trophy-badge-pill">JUARA MORFOLOGI!</span>
+            </div>
+            <div id="winChampionAvatar" style="animation: bounceJoy 0.85s ease-in-out infinite;"></div>
+          </div>
+        </div>
+        <h2 class="font-title" style="color: var(--purple-deep); font-size: 1.85rem;">SELAMAT! PETUALANGAN BERHASIL!</h2>
+        <p class="font-ui" id="winHeadline" style="font-size: 1.12rem; margin-top: 6px; color: var(--purple-deep);">Hebat! Kamu telah menjadi Penjelajah Negeri Morfologi!</p>
+
+        <div class="stats-grid">
+          <div class="stat-card" style="background: var(--yellow);">
+            <div class="val" id="winScore">0</div>
+            <div class="font-ui">Skor Akhir</div>
+          </div>
+          <div class="stat-card" style="background: var(--pink-soft);">
+            <div class="val" id="winLives">3</div>
+            <div class="font-ui">Nyawa Tersisa</div>
+          </div>
+          <div class="stat-card" style="background: var(--mint-soft);">
+            <div class="val" id="winCorrect">0</div>
+            <div class="font-ui">Jawaban Benar</div>
+          </div>
+          <div class="stat-card" style="background: var(--purple-soft);">
+            <div class="val" id="winWrong">0</div>
+            <div class="font-ui">Jawaban Salah</div>
+          </div>
+        </div>
+
+        <div class="menu-row">
+          <button class="btn btn-primary" onclick="startGame()">🔄 MAIN LAGI</button>
+          <button class="btn btn-outline" onclick="showScreen('screenMenu')">KEMBALI KE MENU UTAMA</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HALAMAN GAME OVER -->
+    <section id="screenGameOver" class="screen">
+      <div class="card" style="text-align: center;">
+        <div id="loseAvatarWrap" style="display: flex; justify-content: center; margin-bottom: 6px;"></div>
+        <h2 class="font-title" style="color: var(--pink-deep); font-size: 1.9rem;">PETUALANGANMU BERAKHIR!</h2>
+        <p id="loseSubtitle" style="color: var(--text-muted); margin-top: 8px;">Jangan menyerah, Penjelajah! Setiap kata menyimpan rahasianya. Ayo coba lagi dan taklukkan Kastel Morfologi!</p>
+
+        <div class="stats-grid">
+          <div class="stat-card" style="background: var(--yellow);">
+            <div class="val" id="loseScore">0</div>
+            <div class="font-ui">Skor Diperoleh</div>
+          </div>
+          <div class="stat-card" style="background: var(--mint-soft);">
+            <div class="val" id="loseDone">0/10</div>
+            <div class="font-ui">Tantangan Selesai</div>
+          </div>
+        </div>
+
+        <div class="menu-row">
+          <button class="btn btn-primary" onclick="startGame()">🔄 COBA LAGI</button>
+          <button class="btn btn-outline" onclick="showScreen('screenMenu')">KEMBALI KE MENU</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL SOAL & UMPAN BALIK -->
+  <div id="quizModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="quiz-banner-header">
+        <span class="pill-badge" id="quizBadge" style="background: var(--yellow); color: var(--text);">✨ Tantangan 1</span>
+        <span class="pill-badge" id="quizTopic" style="background: var(--mint-soft); color: var(--mint-deep);">Pengertian Morfologi</span>
+      </div>
+      <div class="quiz-body-scroll">
+        <div id="quizQuestion" class="quiz-question"></div>
+        <div id="quizOptions" class="options-list"></div>
+
+        <div id="feedbackBox" class="feedback-box">
+          <div class="font-ui" id="feedbackTitle" style="font-size: 1.15rem; margin-bottom: 4px;"></div>
+          <div id="feedbackCorrectAnswer" style="font-weight: 700; margin-bottom: 4px;"></div>
+          <p id="feedbackExplain" style="font-size: 0.96rem;"></p>
+          <button id="btnContinue" class="btn btn-primary" style="width: 100%; margin-top: 14px;" onclick="continueAdventure()">LANJUTKAN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL JEDA -->
+  <div id="pauseModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width: 420px; text-align: center;">
+      <div style="font-size: 2.3rem; margin-bottom: 6px;">⏸️</div>
+      <h2 class="font-title" style="color: var(--purple-deep); font-size: 1.6rem;">PERMAINAN DIJEDA</h2>
+      <p style="color: var(--text-muted); margin: 6px 0 18px;">Interaksi permainan dihentikan sementara.</p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn btn-primary" onclick="resumeGame()">▶ LANJUTKAN PERMAINAN</button>
+        <button class="btn btn-yellow" onclick="restartGame()">🔄 ULANGI PERMAINAN</button>
+        <button class="btn btn-outline" onclick="backToMenuFromPause()">KEMBALI KE MENU UTAMA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITOR SOAL GURU -->
+  <div id="editorModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="font-title" id="editorTitle" style="color: var(--purple-deep); font-size: 1.45rem; margin-bottom: 12px;">TAMBAH SOAL BARU</h3>
+      <div class="form-group">
+        <label for="edTopic">Topik Materi</label>
+        <input id="edTopic" class="form-input" placeholder="Misal: Prefiks me-" />
+      </div>
+      <div class="form-group">
+        <label for="edQuestion">Pertanyaan</label>
+        <textarea id="edQuestion" class="form-input" rows="2" placeholder="Tuliskan pertanyaan kuis di sini..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="edOptA">Pilihan A</label>
+        <input id="edOptA" class="form-input" placeholder="Jawaban A" />
+      </div>
+      <div class="form-group">
+        <label for="edOptB">Pilihan B</label>
+        <input id="edOptB" class="form-input" placeholder="Jawaban B" />
+      </div>
+      <div class="form-group">
+        <label for="edOptC">Pilihan C</label>
+        <input id="edOptC" class="form-input" placeholder="Jawaban C" />
+      </div>
+      <div class="form-group">
+        <label for="edOptD">Pilihan D</label>
+        <input id="edOptD" class="form-input" placeholder="Jawaban D" />
+      </div>
+      <div class="form-group">
+        <label>Kunci Jawaban Benar</label>
+        <div class="correct-picker">
+          <button type="button" class="correct-pill active" onclick="setEditorCorrect(0)">A</button>
+          <button type="button" class="correct-pill" onclick="setEditorCorrect(1)">B</button>
+          <button type="button" class="correct-pill" onclick="setEditorCorrect(2)">C</button>
+          <button type="button" class="correct-pill" onclick="setEditorCorrect(3)">D</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="edExplain">Pembahasan Singkat (Opsional)</label>
+        <textarea id="edExplain" class="form-input" rows="2" placeholder="Penjelasan mengapa jawaban tersebut benar..."></textarea>
+      </div>
+      <div id="editorError" style="color: var(--pink-deep); font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; display: none;"></div>
+      <div class="menu-row">
+        <button class="btn btn-outline" onclick="closeQuestionEditor()">BATAL</button>
+        <button class="btn btn-primary" onclick="saveEditorQuestion()">SIMPAN SOAL</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_CUSTOM = "negeri_morfologi_custom_questions_v1";
+    const STORAGE_KEY_MODE = "negeri_morfologi_pack_mode_v1";
+
+    const GUIDE_RULES = [
+      "Pemain akan menjelajahi Negeri Morfologi melalui satu jalur petualangan.",
+      "Terdapat titik tantangan yang harus diselesaikan (10 soal bawaan atau sesuai soal guru).",
+      "Setiap tantangan berisi pertanyaan tentang pembentukan kata dan morfem.",
+      "Pilih jawaban yang dianggap benar.",
+      "Jawaban benar akan menambah skor (+10 poin).",
+      "Jawaban salah akan mengurangi satu nyawa.",
+      "Pemain memiliki 3 nyawa.",
+      "Jika seluruh nyawa habis, permainan berakhir.",
+      "Selesaikan seluruh tantangan untuk mencapai Kastel Morfologi."
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      {
+        topic: "Pengertian Morfologi",
+        q: "Apa yang dimaksud dengan morfologi dalam ilmu bahasa?",
+        options: [
+          "Ilmu yang mempelajari bunyi bahasa.",
+          "Ilmu yang mempelajari pembentukan kata dan struktur kata.",
+          "Ilmu yang mempelajari susunan kalimat.",
+          "Ilmu yang mempelajari makna suatu paragraf."
+        ],
+        correct: 1,
+        explain: "Morfologi merupakan cabang linguistik yang mempelajari struktur internal kata dan proses pembentukan kata."
+      },
+      {
+        topic: "Pengertian Morfem",
+        q: "Satuan bahasa terkecil yang memiliki makna atau fungsi gramatikal disebut ...",
+        options: ["Fonem.", "Morfem.", "Kalimat.", "Paragraf."],
+        correct: 1,
+        explain: "Morfem merupakan satuan gramatikal terkecil yang memiliki makna atau fungsi tertentu."
+      },
+      {
+        topic: "Morfem Bebas & Terikat",
+        q: "Manakah contoh morfem bebas?",
+        options: ["ber-", "me-", "rumah", "-kan"],
+        correct: 2,
+        explain: "Morfem bebas seperti “rumah” dapat berdiri sendiri sebagai kata, sedangkan morfem terikat harus melekat pada bentuk lain."
+      },
+      {
+        topic: "Proses Afiksasi",
+        q: "Proses pembentukan kata dengan menambahkan imbuhan pada bentuk dasar disebut ...",
+        options: ["Reduplikasi.", "Komposisi.", "Afiksasi.", "Abreviasi."],
+        correct: 2,
+        explain: "Afiksasi adalah proses pembentukan kata melalui penambahan afiks atau imbuhan pada bentuk dasar."
+      },
+      {
+        topic: "Prefiks (Awalan)",
+        q: "Kata “bermain” terbentuk melalui penambahan imbuhan ...",
+        options: ["Akhiran.", "Awalan.", "Sisipan.", "Pengulangan."],
+        correct: 1,
+        explain: "Kata “bermain” terbentuk dari kata dasar “main” dengan prefiks atau awalan ber-."
+      },
+      {
+        topic: "Sufiks (Akhiran)",
+        q: "Imbuhan yang diletakkan pada akhir kata disebut ...",
+        options: ["Prefiks.", "Infiks.", "Sufiks.", "Konfiks."],
+        correct: 2,
+        explain: "Sufiks merupakan imbuhan yang diletakkan di akhir bentuk dasar, misalnya akhiran -kan pada kata “bacakan” atau -an pada kata “makanan”."
+      },
+      {
+        topic: "Infiks (Sisipan)",
+        q: "Manakah contoh kata yang menggunakan sisipan atau infiks?",
+        options: ["Gemetar.", "Berjalan.", "Makanan.", "Rumah-rumah."],
+        correct: 0,
+        explain: "Kata “gemetar” mengandung sisipan (infiks) -em- pada bentuk dasar “getar”."
+      },
+      {
+        topic: "Reduplikasi",
+        q: "Kata “rumah-rumah” terbentuk melalui proses ...",
+        options: ["Afiksasi.", "Komposisi.", "Reduplikasi.", "Abreviasi."],
+        correct: 2,
+        explain: "Reduplikasi merupakan proses pengulangan bentuk dasar, seperti rumah menjadi rumah-rumah."
+      },
+      {
+        topic: "Komposisi",
+        q: "Gabungan dua kata atau lebih yang membentuk makna baru disebut ...",
+        options: ["Komposisi.", "Afiksasi.", "Reduplikasi.", "Infleksi."],
+        correct: 0,
+        explain: "Komposisi atau pemajemukan merupakan proses menggabungkan dua bentuk dasar atau lebih untuk membentuk satuan makna baru, misalnya rumah sakit."
+      },
+      {
+        topic: "Abreviasi",
+        q: "Kata “UNNES” merupakan contoh pembentukan kata melalui proses ...",
+        options: ["Reduplikasi.", "Afiksasi.", "Abreviasi.", "Komposisi."],
+        correct: 2,
+        explain: "Abreviasi merupakan proses pemendekan kata atau gabungan kata. UNNES merupakan bentuk singkatan dari Universitas Negeri Semarang."
+      }
+    ];
+
+    let customQuestions = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "[]");
+    let packMode = localStorage.getItem(STORAGE_KEY_MODE) || "DEFAULT_ONLY";
+    if (packMode === "CUSTOM_ONLY" && customQuestions.length === 0) {
+      packMode = "DEFAULT_ONLY";
+    }
+
+    let editingIndex = -1;
+    let editorCorrectIdx = 0;
+
+    const AVATARS = [
+      { id: "cowok_raka", name: "Raka", gender: "Cowok", tagline: "Penjelajah Topi Safari", badgeClass: "boy" },
+      { id: "cowok_bima", name: "Bima", gender: "Cowok", tagline: "Petualang Topi Biru", badgeClass: "boy" },
+      { id: "cewek_sari", name: "Sari", gender: "Cewek", tagline: "Penjelajah Pita Merah Muda", badgeClass: "girl" },
+      { id: "cewek_nadia", name: "Nadia", gender: "Cewek", tagline: "Petualang Bintang Pastel", badgeClass: "girl" }
+    ];
+
+    const state = {
+      activeQuestions: [...DEFAULT_QUESTIONS],
+      nodeCoords: [],
+      selectedAvatar: "cowok_raka",
+      playerName: "Raka",
+      hasCustomName: false,
+      characterMood: "idle",
+      currentIndex: 0,
+      completed: 0,
+      score: 0,
+      lives: 3,
+      correctCount: 0,
+      wrongCount: 0,
+      paused: false,
+      answered: false,
+      moving: false
+    };
+
+    function getActiveQuestions() {
+      if (packMode === "CUSTOM_ONLY" && customQuestions.length > 0) return [...customQuestions];
+      if (packMode === "COMBINED") return [...DEFAULT_QUESTIONS, ...customQuestions];
+      return [...DEFAULT_QUESTIONS];
+    }
+
+    function updateMenuPackSummary() {
+      const qs = getActiveQuestions();
+      const labels = {
+        DEFAULT_ONLY: "Soal Bawaan",
+        CUSTOM_ONLY: "Soal Guru",
+        COMBINED: "Gabungan"
+      };
+      document.getElementById("menuPackBadge").textContent = `${labels[packMode]} • ${qs.length} Soal`;
+      document.getElementById("menuChallengeCountText").textContent = `• ${qs.length} Tantangan menuju Kastel Morfologi`;
+    }
+
+    function initGuide() {
+      const list = document.getElementById("guideList");
+      list.innerHTML = GUIDE_RULES.map((text, idx) => `
+        <div class="rule-item">
+          <div class="rule-num">${idx + 1}</div>
+          <div>${text}</div>
+        </div>
+      `).join("");
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (id === "screenMenu") updateMenuPackSummary();
+    }
+
+    function getAvatarById(id) {
+      return AVATARS.find(a => a.id === id) || AVATARS[0];
+    }
+
+    function getAvatarSvg(avatarId, mood = "idle", width = 66, height = 74) {
+      const mouthPath = mood === "happy"
+        ? "M34 32 Q40 40 46 32"
+        : mood === "sad"
+          ? "M35 37 Q40 32 45 37"
+          : "M35 33 Q40 38 45 33";
+
+      const isHappy = mood === "happy";
+      const leftArm = isHappy
+        ? `<path d="M24 47 L11 33" stroke="#FDE2C4" stroke-width="7" stroke-linecap="round"/>`
+        : "";
+      const rightArm = isHappy
+        ? `<path d="M56 47 L69 33" stroke="#FDE2C4" stroke-width="7" stroke-linecap="round"/>`
+        : "";
+
+      if (avatarId === "cowok_bima") {
+        return `<svg viewBox="0 0 80 90" width="${width}" height="${height}" aria-label="Karakter Cowok Bima">
+          <rect x="12" y="45" width="18" height="26" rx="6" fill="#0284C7"/>
+          <rect x="24" y="43" width="32" height="30" rx="10" fill="#38BDF8"/>
+          <rect x="26" y="41" width="28" height="9" rx="4" fill="#FDE68A"/>
+          ${leftArm}${rightArm}
+          <circle cx="40" cy="27" r="17" fill="#FDE2C4"/>
+          <path d="M23 24 Q24 14 40 14 Q56 14 57 24" fill="#334155"/>
+          <circle cx="34" cy="26" r="2.7" fill="#334155"/>
+          <circle cx="46" cy="26" r="2.7" fill="#334155"/>
+          <path id="charMouth" d="${mouthPath}" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M22 18 A18 14 0 0 1 58 18 Z" fill="#0284C7"/>
+          <path d="M38 18 H64 L60 22 H38 Z" fill="#FDE68A"/>
+          <rect x="27" y="72" width="10" height="10" rx="4" fill="#1E3A8A"/>
+          <rect x="43" y="72" width="10" height="10" rx="4" fill="#1E3A8A"/>
+        </svg>`;
+      }
+
+      if (avatarId === "cewek_sari") {
+        return `<svg viewBox="0 0 80 90" width="${width}" height="${height}" aria-label="Karakter Cewek Sari">
+          <circle cx="19" cy="28" r="8" fill="#451A03"/>
+          <circle cx="61" cy="28" r="8" fill="#451A03"/>
+          <circle cx="22" cy="21" r="4" fill="#FDA4AF"/>
+          <circle cx="58" cy="21" r="4" fill="#FDA4AF"/>
+          <rect x="13" y="45" width="16" height="24" rx="6" fill="#EC4899"/>
+          <path d="M24 43 H56 L61 73 H19 Z" fill="#FDA4AF"/>
+          <rect x="26" y="41" width="28" height="8" rx="4" fill="#FDE68A"/>
+          ${leftArm}${rightArm}
+          <circle cx="40" cy="27" r="17" fill="#FDE2C4"/>
+          <path d="M23 23 Q31 11 40 15 Q49 11 57 23" fill="#451A03"/>
+          <circle cx="34" cy="27" r="2.7" fill="#334155"/>
+          <circle cx="46" cy="27" r="2.7" fill="#334155"/>
+          <circle cx="29" cy="31" r="2.5" fill="#FB7185" opacity="0.45"/>
+          <circle cx="51" cy="31" r="2.5" fill="#FB7185" opacity="0.45"/>
+          <path id="charMouth" d="${mouthPath}" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M24 14 A16 11 0 0 1 56 14 Z" fill="#EC4899"/>
+          <circle cx="49" cy="14" r="4" fill="#FDE68A"/>
+          <rect x="27" y="73" width="10" height="9" rx="4" fill="#BE185D"/>
+          <rect x="43" y="73" width="10" height="9" rx="4" fill="#BE185D"/>
+        </svg>`;
+      }
+
+      if (avatarId === "cewek_nadia") {
+        return `<svg viewBox="0 0 80 90" width="${width}" height="${height}" aria-label="Karakter Cewek Nadia">
+          <path d="M18 32 C18 11 62 11 62 32 L64 49 H16 Z" fill="#A78BFA"/>
+          <path d="M21 43 H59 L62 73 H18 Z" fill="#86EFAC"/>
+          <rect x="24" y="41" width="32" height="8" rx="4" fill="#C4B5FD"/>
+          ${leftArm}${rightArm}
+          <circle cx="40" cy="28" r="15" fill="#FDE2C4"/>
+          <circle cx="34.5" cy="27" r="2.6" fill="#334155"/>
+          <circle cx="45.5" cy="27" r="2.6" fill="#334155"/>
+          <circle cx="29.5" cy="31" r="2.3" fill="#FB7185" opacity="0.45"/>
+          <circle cx="50.5" cy="31" r="2.3" fill="#FB7185" opacity="0.45"/>
+          <path id="charMouth" d="${mouthPath}" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M22 18 Q40 8 58 18" fill="none" stroke="#FDE68A" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="40,7 42,12 47,12 43,15 44.5,20 40,17 35.5,20 37,15 33,12 38,12" fill="#F59E0B"/>
+          <rect x="27" y="73" width="10" height="9" rx="4" fill="#0F766E"/>
+          <rect x="43" y="73" width="10" height="9" rx="4" fill="#0F766E"/>
+        </svg>`;
+      }
+
+      return `<svg viewBox="0 0 80 90" width="${width}" height="${height}" aria-label="Karakter Cowok Raka">
+        <rect x="12" y="45" width="18" height="26" rx="6" fill="#B45309"/>
+        <rect x="24" y="43" width="32" height="30" rx="10" fill="#A78BFA"/>
+        <rect x="26" y="41" width="28" height="9" rx="4" fill="#86EFAC"/>
+        ${leftArm}${rightArm}
+        <circle cx="40" cy="27" r="17" fill="#FDE2C4"/>
+        <circle cx="34" cy="26" r="2.7" fill="#334155"/>
+        <circle cx="46" cy="26" r="2.7" fill="#334155"/>
+        <path id="charMouth" d="${mouthPath}" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M21 16 A19 14 0 0 1 59 16 Z" fill="#FDE68A"/>
+        <ellipse cx="40" cy="16" rx="25" ry="4.5" fill="#D97706"/>
+        <rect x="27" y="72" width="10" height="10" rx="4" fill="#78350F"/>
+        <rect x="43" y="72" width="10" height="10" rx="4" fill="#78350F"/>
+      </svg>`;
+    }
+
+    function openCharacterSelect() {
+      const input = document.getElementById("charNameInput");
+      if (!state.hasCustomName) {
+        state.playerName = getAvatarById(state.selectedAvatar).name;
+      }
+      input.value = state.playerName;
+      renderCharacterSelect();
+      showScreen("screenCharSelect");
+    }
+
+    function onCharacterNameInput(val) {
+      state.playerName = val;
+      state.hasCustomName = val.trim().length > 0;
+      updateCharacterPreview();
+    }
+
+    function selectAvatar(avatarId) {
+      const prevDefault = getAvatarById(state.selectedAvatar).name;
+      state.selectedAvatar = avatarId;
+      const nextAvatar = getAvatarById(avatarId);
+      if (!state.hasCustomName || state.playerName.trim() === prevDefault) {
+        state.playerName = nextAvatar.name;
+        state.hasCustomName = false;
+        document.getElementById("charNameInput").value = state.playerName;
+      }
+      renderCharacterSelect();
+    }
+
+    function updateCharacterPreview() {
+      const avatar = getAvatarById(state.selectedAvatar);
+      const displayName = state.playerName.trim() || avatar.name;
+      document.getElementById("charPreviewAvatar").innerHTML = getAvatarSvg(state.selectedAvatar, "happy", 72, 80);
+      document.getElementById("charPreviewName").textContent = displayName;
+      document.getElementById("charPreviewTagline").textContent = `${avatar.tagline} • ${avatar.gender}`;
+    }
+
+    function renderCharacterSelect() {
+      updateCharacterPreview();
+      document.getElementById("avatarGrid").innerHTML = AVATARS.map(av => {
+        const selected = state.selectedAvatar === av.id ? "selected" : "";
+        return `
+          <button type="button" class="avatar-card ${selected}" onclick="selectAvatar('${av.id}')">
+            <div class="avatar-circle">${getAvatarSvg(av.id, "idle", 58, 64)}</div>
+            <div class="font-ui" style="font-size: 1.05rem; color: var(--text);">${av.name}</div>
+            <span class="gender-badge ${av.badgeClass}">${av.gender}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function confirmCharacterAndStart() {
+      const raw = document.getElementById("charNameInput").value.trim();
+      const avatar = getAvatarById(state.selectedAvatar);
+      state.playerName = raw || avatar.name;
+      startGame();
+    }
+
+    /* TEACHER STUDIO */
+    function openTeacherStudio() {
+      renderTeacherStudio();
+      showScreen("screenTeacher");
+    }
+
+    function saveTeacherStorage() {
+      localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customQuestions));
+      localStorage.setItem(STORAGE_KEY_MODE, packMode);
+      updateMenuPackSummary();
+    }
+
+    function setPackMode(mode) {
+      if (mode === "CUSTOM_ONLY" && customQuestions.length === 0) return;
+      packMode = mode;
+      saveTeacherStorage();
+      renderTeacherStudio();
+    }
+
+    function renderTeacherStudio() {
+      const modes = [
+        { id: "DEFAULT_ONLY", name: "Soal Bawaan", desc: "10 soal morfologi standar Negeri Morfologi", count: "10 soal", disabled: false },
+        { id: "CUSTOM_ONLY", name: "Soal Guru", desc: customQuestions.length ? "Hanya memainkan soal buatan guru" : "Tambahkan minimal 1 soal guru dulu", count: `${customQuestions.length} soal`, disabled: customQuestions.length === 0 },
+        { id: "COMBINED", name: "Gabungan", desc: "10 soal bawaan + semua soal buatan guru", count: `${10 + customQuestions.length} soal`, disabled: false }
+      ];
+
+      document.getElementById("packOptions").innerHTML = modes.map(m => `
+        <div class="pack-option ${packMode === m.id ? "selected" : ""} ${m.disabled ? "disabled" : ""}" onclick="${m.disabled ? "" : `setPackMode('${m.id}')`}">
+          <div>
+            <div class="font-ui" style="font-size: 1rem;">${packMode === m.id ? "✅" : "⚪"} ${m.name}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">${m.desc}</div>
+          </div>
+          <span class="pill-badge" style="background: ${packMode === m.id ? "var(--purple-deep)" : "var(--yellow)"}; color: ${packMode === m.id ? "var(--white)" : "var(--text)"};">${m.count}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("customCountLabel").textContent = customQuestions.length;
+      const list = document.getElementById("teacherQuestionsList");
+      if (customQuestions.length === 0) {
+        list.innerHTML = `<div style="background: var(--sky-soft); border-radius: 18px; padding: 18px; text-align: center;">Belum ada soal buatan guru. Klik <b>TAMBAH SOAL BARU</b> untuk membuat soal sendiri!</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = customQuestions.map((item, idx) => `
+        <div class="teacher-q-item">
+          <div class="rule-num" style="background: var(--yellow); color: var(--text);">${idx + 1}</div>
+          <div style="flex: 1;">
+            <span style="background: var(--sky-soft); color: var(--purple-deep); font-weight: 700; font-size: 0.78rem; padding: 2px 8px; border-radius: 8px;">${escapeHtml(item.topic)}</span>
+            <div style="font-weight: 700; margin-top: 3px;">${escapeHtml(item.q)}</div>
+            <div style="font-size: 0.86rem; color: var(--mint-deep); font-weight: 700;">Kunci: ${letters[item.correct]}. ${escapeHtml(item.options[item.correct])}</div>
+          </div>
+          <button class="icon-action-btn" title="Ubah" onclick="openQuestionEditor(${idx})">✏️</button>
+          <button class="icon-action-btn" title="Hapus" onclick="deleteCustomQuestion(${idx})">🗑️</button>
+        </div>
+      `).join("");
+    }
+
+    function openQuestionEditor(index) {
+      editingIndex = index;
+      const existing = index >= 0 ? customQuestions[index] : null;
+      document.getElementById("editorTitle").textContent = existing ? "UBAH SOAL GURU" : "TAMBAH SOAL BARU";
+      document.getElementById("edTopic").value = existing ? existing.topic : "";
+      document.getElementById("edQuestion").value = existing ? existing.q : "";
+      document.getElementById("edOptA").value = existing ? existing.options[0] : "";
+      document.getElementById("edOptB").value = existing ? existing.options[1] : "";
+      document.getElementById("edOptC").value = existing ? existing.options[2] : "";
+      document.getElementById("edOptD").value = existing ? existing.options[3] : "";
+      document.getElementById("edExplain").value = existing ? existing.explain : "";
+      document.getElementById("editorError").style.display = "none";
+      setEditorCorrect(existing ? existing.correct : 0);
+      document.getElementById("editorModal").classList.add("open");
+    }
+
+    function closeQuestionEditor() {
+      document.getElementById("editorModal").classList.remove("open");
+    }
+
+    function setEditorCorrect(idx) {
+      editorCorrectIdx = idx;
+      document.querySelectorAll(".correct-pill").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+    }
+
+    function saveEditorQuestion() {
+      const topic = document.getElementById("edTopic").value.trim();
+      const q = document.getElementById("edQuestion").value.trim();
+      const a = document.getElementById("edOptA").value.trim();
+      const b = document.getElementById("edOptB").value.trim();
+      const c = document.getElementById("edOptC").value.trim();
+      const d = document.getElementById("edOptD").value.trim();
+      let explain = document.getElementById("edExplain").value.trim();
+
+      if (!topic || !q || !a || !b || !c || !d) {
+        const err = document.getElementById("editorError");
+        err.textContent = "Mohon lengkapi topik, pertanyaan, dan semua pilihan A–D.";
+        err.style.display = "block";
+        return;
+      }
+
+      if (!explain) {
+        explain = `Jawaban yang tepat adalah pilihan ${["A", "B", "C", "D"][editorCorrectIdx]}.`;
+      }
+
+      const record = { topic, q, options: [a, b, c, d], correct: editorCorrectIdx, explain };
+      if (editingIndex >= 0) {
+        customQuestions[editingIndex] = record;
+      } else {
+        customQuestions.push(record);
+        if (packMode === "DEFAULT_ONLY") packMode = "CUSTOM_ONLY";
+      }
+      saveTeacherStorage();
+      closeQuestionEditor();
+      renderTeacherStudio();
+    }
+
+    function deleteCustomQuestion(index) {
+      customQuestions.splice(index, 1);
+      if (customQuestions.length === 0 && packMode === "CUSTOM_ONLY") {
+        packMode = "DEFAULT_ONLY";
+      }
+      saveTeacherStorage();
+      renderTeacherStudio();
+    }
+
+    function exportCustomQuestions() {
+      const blob = new Blob([JSON.stringify(customQuestions, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "soal-guru-morfologi.json";
+      a.click();
+    }
+
+    function importCustomQuestions(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const valid = parsed.filter(item => item.topic && item.q && Array.isArray(item.options) && item.options.length === 4);
+            if (valid.length > 0) {
+              customQuestions = valid;
+              packMode = "CUSTOM_ONLY";
+              saveTeacherStorage();
+              renderTeacherStudio();
+            }
+          }
+        } catch (err) {
+          alert("File JSON tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    /* DYNAMIC MAP & GAMEPLAY */
+    function buildDynamicMapGeometry() {
+      const n = state.activeQuestions.length;
+      const heightPx = 360 + n * 112;
+      const canvas = document.getElementById("mapCanvas");
+      canvas.style.height = `${heightPx}px`;
+
+      const castleYFrac = Math.min(0.24, Math.max(0.06, 120 / heightPx));
+      const bottomY = 0.91;
+      const topY = Math.min(0.75, castleYFrac + 0.11);
+      const span = Math.max(0.15, bottomY - topY);
+
+      state.nodeCoords = state.activeQuestions.map((_, idx) => {
+        const p = n === 1 ? 0.5 : idx / (n - 1);
+        return {
+          x: idx % 2 === 0 ? 29 : 71,
+          y: (bottomY - p * span) * 100
+        };
+      });
+
+      const w = 600;
+      const h = heightPx;
+      const svg = document.getElementById("mapSvg");
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+
+      const points = state.nodeCoords.map(c => ({ x: (c.x / 100) * w, y: (c.y / 100) * h }));
+      points.push({ x: w * 0.5, y: h * (castleYFrac + 0.05) });
+
+      let d = `M ${points[0].x} ${points[0].y}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const curr = points[i];
+        const next = points[i + 1];
+        const midY = (curr.y + next.y) / 2;
+        d += ` C ${curr.x} ${midY}, ${next.x} ${midY}, ${next.x} ${next.y}`;
+      }
+
+      const riverY = h * 0.52;
+      let decorHtml = "";
+      const flowerCols = ["#E11D48", "#FBBF24", "#7C3AED"];
+      const bflyCols = ["#FDA4AF", "#7DD3FC", "#FDE68A"];
+      for (let i = 0; i < n; i++) {
+        const ny = (state.nodeCoords[i].y / 100) * h;
+        const right = i % 2 === 0;
+        const tx = right ? w * 0.87 : w * 0.13;
+        if (i % 3 === 2) {
+          decorHtml += `<g><rect x="${tx - 6}" y="${ny - 6}" width="12" height="28" rx="4" fill="#92400E"/><circle cx="${tx}" cy="${ny - 20}" r="24" fill="#FDA4AF"/><circle cx="${tx - 6}" cy="${ny - 24}" r="16" fill="#FBCFE8"/></g>`;
+        } else {
+          decorHtml += `<g><rect x="${tx - 6}" y="${ny - 6}" width="12" height="28" rx="4" fill="#A16207"/><circle cx="${tx}" cy="${ny - 20}" r="24" fill="${i % 2 === 0 ? "#22C55E" : "#4ADE80"}"/><circle cx="${tx - 6}" cy="${ny - 24}" r="15" fill="#86EFAC"/></g>`;
+        }
+        if (i % 3 === 0) {
+          const cx = right ? w * 0.84 : w * 0.16;
+          decorHtml += `<g transform="translate(${cx - 18},${ny + 40})"><rect x="0" y="14" width="36" height="24" rx="5" fill="#FDE68A"/><polygon points="-4,15 18,-4 40,15" fill="#FDA4AF"/><rect x="13" y="24" width="10" height="14" rx="4" fill="#7C3AED"/></g>`;
+        }
+        if (i % 2 === 1) {
+          const mx = right ? w * 0.79 : w * 0.21;
+          decorHtml += `<g><rect x="${mx - 4}" y="${ny + 34}" width="8" height="12" rx="3" fill="#FFFFFF"/><path d="M ${mx - 12} ${ny + 36} A 12 10 0 0 1 ${mx + 12} ${ny + 36} Z" fill="#FB7185"/></g>`;
+        }
+        const fx = w * (0.44 + (i % 3) * 0.06);
+        const fy = ny + 26;
+        const fc = flowerCols[i % 3];
+        decorHtml += `<g><circle cx="${fx - 6}" cy="${fy}" r="5" fill="${fc}"/><circle cx="${fx + 6}" cy="${fy}" r="5" fill="${fc}"/><circle cx="${fx}" cy="${fy - 6}" r="5" fill="${fc}"/><circle cx="${fx}" cy="${fy + 6}" r="5" fill="${fc}"/><circle cx="${fx}" cy="${fy}" r="4" fill="#FDE68A"/></g>`;
+        if (i % 2 === 0) {
+          const bx = w * (right ? 0.15 : 0.85);
+          const by = ny - 22;
+          decorHtml += `<g><ellipse cx="${bx - 5}" cy="${by}" rx="5" ry="6" fill="${bflyCols[i % 3]}"/><ellipse cx="${bx + 5}" cy="${by}" rx="5" ry="6" fill="${bflyCols[i % 3]}"/><rect x="${bx - 1.5}" y="${by - 6}" width="3" height="12" rx="1.5" fill="#7C3AED"/></g>`;
+        }
+      }
+
+      svg.innerHTML = `
+        <circle cx="${w * 0.14}" cy="${h * 0.045}" r="42" fill="#FDE68A" opacity="0.55"/>
+        <circle cx="${w * 0.14}" cy="${h * 0.045}" r="24" fill="#FBBF24"/>
+        <ellipse cx="${w * 0.22}" cy="${h * (castleYFrac + 0.08)}" rx="${w * 0.45}" ry="${h * 0.07}" fill="#34D399" opacity="0.72"/>
+        <ellipse cx="${w * 0.78}" cy="${h * (castleYFrac + 0.09)}" rx="${w * 0.45}" ry="${h * 0.07}" fill="#22C55E" opacity="0.55"/>
+        <path d="M ${w * 0.12} ${h * (castleYFrac + 0.08)} A ${w * 0.38} ${w * 0.25} 0 0 1 ${w * 0.88} ${h * (castleYFrac + 0.08)}" fill="none" stroke="#FDA4AF" stroke-width="11" opacity="0.7"/>
+        <path d="M ${w * 0.16} ${h * (castleYFrac + 0.08)} A ${w * 0.34} ${w * 0.22} 0 0 1 ${w * 0.84} ${h * (castleYFrac + 0.08)}" fill="none" stroke="#FDE68A" stroke-width="11" opacity="0.75"/>
+        <path d="M ${w * 0.20} ${h * (castleYFrac + 0.08)} A ${w * 0.30} ${w * 0.19} 0 0 1 ${w * 0.80} ${h * (castleYFrac + 0.08)}" fill="none" stroke="#86EFAC" stroke-width="11" opacity="0.7"/>
+        <g fill="#FFFFFF" opacity="0.92">
+          <circle cx="90" cy="54" r="24"/><circle cx="118" cy="48" r="30"/><circle cx="146" cy="56" r="22"/>
+          <circle cx="470" cy="62" r="22"/><circle cx="498" cy="54" r="28"/><circle cx="525" cy="62" r="20"/>
+        </g>
+        <path d="M0 ${riverY - 22} Q190 ${riverY - 52} 380 ${riverY + 12} T600 ${riverY - 12} L600 ${riverY + 42} Q380 ${riverY + 66} 190 ${riverY + 2} T0 ${riverY + 32} Z" fill="#0EA5E9" opacity="0.92"/>
+        <circle cx="${w * 0.16}" cy="${riverY + 8}" r="13" fill="#22C55E"/><circle cx="${w * 0.16}" cy="${riverY + 6}" r="5" fill="#FDA4AF"/>
+        <circle cx="${w * 0.84}" cy="${riverY + 18}" r="12" fill="#22C55E"/><circle cx="${w * 0.84}" cy="${riverY + 16}" r="5" fill="#FDE68A"/>
+        <path d="${d}" fill="none" stroke="#D97706" stroke-width="40" stroke-linecap="round"/>
+        <path d="${d}" fill="none" stroke="#FDE68A" stroke-width="29" stroke-linecap="round"/>
+        <path d="${d}" fill="none" stroke="#F59E0B" stroke-width="4" stroke-dasharray="12 14" opacity="0.65"/>
+        <rect x="242" y="${riverY - 6}" width="116" height="32" rx="8" fill="#D97706"/>
+        <line x1="265" y1="${riverY - 5}" x2="265" y2="${riverY + 25}" stroke="#78350F" stroke-width="3"/>
+        <line x1="295" y1="${riverY - 5}" x2="295" y2="${riverY + 25}" stroke="#78350F" stroke-width="3"/>
+        <line x1="325" y1="${riverY - 5}" x2="325" y2="${riverY + 25}" stroke="#78350F" stroke-width="3"/>
+        ${decorHtml}
+      `;
+    }
+
+    function startGame() {
+      state.activeQuestions = getActiveQuestions();
+      state.currentIndex = 0;
+      state.completed = 0;
+      state.score = 0;
+      state.lives = 3;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.paused = false;
+      state.answered = false;
+      state.moving = false;
+
+      document.getElementById("pauseModal").classList.remove("open");
+      document.getElementById("quizModal").classList.remove("open");
+      setCharacterState("idle");
+      buildDynamicMapGeometry();
+      showScreen("screenGame");
+      renderGame();
+      scrollToCurrentNode();
+    }
+
+    function renderGame() {
+      const total = state.activeQuestions.length;
+      document.getElementById("hudScore").textContent = state.score;
+      const hearts = "❤️".repeat(state.lives) + "🤍".repeat(Math.max(0, 3 - state.lives));
+      document.getElementById("hudLives").textContent = hearts;
+
+      const stepDisplay = Math.min(state.completed + 1, total);
+      document.getElementById("hudProgressText").textContent = `Tantangan ${stepDisplay} dari ${total}`;
+      document.getElementById("progressFill").style.width = `${(state.completed / total) * 100}%`;
+
+      const currentQ = state.activeQuestions[state.currentIndex];
+      document.getElementById("footerChallengeTitle").textContent = currentQ
+        ? `Tantangan ${state.currentIndex + 1}: ${currentQ.topic}`
+        : "Menuju Kastel Morfologi!";
+      document.getElementById("btnOpenChallenge").disabled = state.moving || state.paused || state.completed >= total;
+
+      const nodesLayer = document.getElementById("nodesLayer");
+      nodesLayer.innerHTML = state.activeQuestions.map((item, i) => {
+        const pos = state.nodeCoords[i];
+        let cls = "node-btn";
+        let icon = "🔒";
+        let disabled = "disabled";
+        if (i < state.completed) {
+          cls += " completed";
+          icon = "✓";
+        } else if (i === state.currentIndex && state.completed < total) {
+          cls += " active";
+          icon = "❓";
+          disabled = "";
+        }
+        return `
+          <div class="map-node" style="left:${pos.x}%; top:${pos.y}%;">
+            <button class="${cls}" ${disabled} onclick="openCurrentChallenge()" aria-label="Tantangan ${i + 1}">
+              <span>${icon}</span>
+              <span style="font-size:0.8rem;">${i + 1}</span>
+            </button>
+            <div class="node-label">${escapeHtml(item.topic)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const spriteWrap = document.getElementById("explorerSvgWrap");
+      spriteWrap.innerHTML = getAvatarSvg(state.selectedAvatar, state.characterMood, 66, 74);
+      document.getElementById("explorerTagName").textContent = state.playerName || getAvatarById(state.selectedAvatar).name;
+
+      const sprite = document.getElementById("explorerSprite");
+      const targetPos = state.completed >= total
+        ? { x: 50, y: 12 }
+        : state.nodeCoords[state.currentIndex];
+      sprite.style.left = `${targetPos.x}%`;
+      sprite.style.top = `${targetPos.y}%`;
+    }
+
+    function scrollToCurrentNode() {
+      const sprite = document.getElementById("explorerSprite");
+      setTimeout(() => {
+        sprite.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 120);
+    }
+
+    function setCharacterState(mode) {
+      state.characterMood = mode || "idle";
+      const sprite = document.getElementById("explorerSprite");
+      const spriteWrap = document.getElementById("explorerSvgWrap");
+      spriteWrap.innerHTML = getAvatarSvg(state.selectedAvatar, state.characterMood, 66, 74);
+      sprite.classList.remove("walking", "happy", "sad");
+      if (state.characterMood === "walking") {
+        sprite.classList.add("walking");
+      } else if (state.characterMood === "happy") {
+        sprite.classList.add("happy");
+      } else if (state.characterMood === "sad") {
+        sprite.classList.add("sad");
+      }
+    }
+
+    function openCurrentChallenge() {
+      if (state.paused || state.moving || state.completed >= state.activeQuestions.length) return;
+      playSfx("open");
+      const q = state.activeQuestions[state.currentIndex];
+      state.answered = false;
+
+      document.getElementById("quizBadge").textContent = `✨ Tantangan ${state.currentIndex + 1}`;
+      document.getElementById("quizTopic").textContent = q.topic;
+      document.getElementById("quizQuestion").textContent = q.q;
+
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("quizOptions").innerHTML = q.options.map((opt, idx) => `
+        <button class="option-btn" onclick="selectOption(${idx})">
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `).join("");
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback-box";
+      document.getElementById("quizModal").classList.add("open");
+    }
+
+    function selectOption(chosenIdx) {
+      if (state.paused || state.answered) return;
+      state.answered = true;
+      const q = state.activeQuestions[state.currentIndex];
+      const isCorrect = chosenIdx === q.correct;
+      const letters = ["A", "B", "C", "D"];
+
+      const btns = document.querySelectorAll("#quizOptions .option-btn");
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add("correct");
+        if (idx === chosenIdx && !isCorrect) btn.classList.add("wrong");
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      const title = document.getElementById("feedbackTitle");
+      const corrText = document.getElementById("feedbackCorrectAnswer");
+      const explain = document.getElementById("feedbackExplain");
+
+      if (isCorrect) {
+        state.score += 10;
+        state.correctCount += 1;
+        setCharacterState("happy");
+        playSfx("correct");
+        launchConfetti(28);
+        fb.className = "feedback-box show correct";
+        title.textContent = "HEBAT! JAWABANMU BENAR! (+10 Poin)";
+        title.style.color = "var(--mint-deep)";
+        corrText.textContent = "";
+      } else {
+        state.lives = Math.max(0, state.lives - 1);
+        state.wrongCount += 1;
+        setCharacterState("sad");
+        playSfx("wrong");
+        fb.className = "feedback-box show wrong";
+        title.textContent = "YAH, BELUM TEPAT! (-1 Nyawa)";
+        title.style.color = "var(--pink-deep)";
+        corrText.textContent = `Jawaban yang benar: ${letters[q.correct]}. ${q.options[q.correct]}`;
+      }
+
+      explain.textContent = q.explain;
+      renderGame();
+    }
+
+    function continueAdventure() {
+      if (state.paused || !state.answered) return;
+      playSfx("continue");
+      document.getElementById("quizModal").classList.remove("open");
+
+      const total = state.activeQuestions.length;
+      const explorerName = state.playerName || getAvatarById(state.selectedAvatar).name;
+      if (state.lives <= 0) {
+        document.getElementById("loseScore").textContent = state.score;
+        document.getElementById("loseDone").textContent = `${state.completed}/${total}`;
+        document.getElementById("loseAvatarWrap").innerHTML = getAvatarSvg(state.selectedAvatar, "sad", 78, 86);
+        document.getElementById("loseSubtitle").textContent = `Jangan menyerah, ${explorerName}! Setiap kata menyimpan rahasianya. Ayo coba lagi dan taklukkan Kastel Morfologi!`;
+        playSfx("gameover");
+        showScreen("screenGameOver");
+        return;
+      }
+
+      state.completed += 1;
+      state.currentIndex = Math.min(state.completed, total);
+      state.moving = true;
+      setCharacterState("walking");
+      renderGame();
+      scrollToCurrentNode();
+
+      setTimeout(() => {
+        state.moving = false;
+        if (state.completed >= total) {
+          setCharacterState("happy");
+          document.getElementById("winChampionAvatar").innerHTML = getAvatarSvg(state.selectedAvatar, "happy", 78, 88);
+          document.getElementById("winHeadline").textContent = `Hebat, ${explorerName}! Kamu telah menjadi Penjelajah Negeri Morfologi!`;
+          document.getElementById("winScore").textContent = state.score;
+          document.getElementById("winLives").textContent = state.lives;
+          document.getElementById("winCorrect").textContent = state.correctCount;
+          document.getElementById("winWrong").textContent = state.wrongCount;
+          playSfx("victory");
+          showScreen("screenVictory");
+          launchConfetti(65);
+        } else {
+          setCharacterState("idle");
+          renderGame();
+        }
+      }, 780);
+    }
+
+    function pauseGame() {
+      state.paused = true;
+      document.getElementById("pauseModal").classList.add("open");
+      renderGame();
+    }
+
+    function resumeGame() {
+      state.paused = false;
+      document.getElementById("pauseModal").classList.remove("open");
+      renderGame();
+    }
+
+    function restartGame() { startGame(); }
+
+    function backToMenuFromPause() {
+      state.paused = false;
+      document.getElementById("pauseModal").classList.remove("open");
+      document.getElementById("quizModal").classList.remove("open");
+      showScreen("screenMenu");
+    }
+
+    function launchConfetti(count) {
+      const layer = document.getElementById("confettiLayer");
+      const colors = ["#A78BFA", "#7DD3FC", "#FDE68A", "#86EFAC", "#FDA4AF"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
+        piece.style.animationDelay = `${Math.random() * 0.25}s`;
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 3400);
+      }
+    }
+
+    /* WEB AUDIO BACKSOUND & SFX ENGINE */
+    const soundState = {
+      enabled: true,
+      ctx: null,
+      bgmTimer: null,
+      bgmStep: 0
+    };
+
+    const BGM_MELODY = [
+      523.25, 659.25, 783.99, 659.25,
+      880.00, 783.99, 659.25, 587.33,
+      523.25, 587.33, 659.25, 783.99,
+      659.25, 587.33, 523.25, 587.33,
+      698.46, 880.00, 783.99, 698.46,
+      659.25, 783.99, 659.25, 523.25,
+      587.33, 659.25, 783.99, 880.00,
+      783.99, 659.25, 587.33, 523.25
+    ];
+
+    const BGM_BASS = [
+      261.63, 261.63, 220.00, 220.00,
+      196.00, 196.00, 261.63, 196.00,
+      174.61, 174.61, 261.63, 261.63,
+      196.00, 196.00, 261.63, 196.00
+    ];
+
+    function ensureAudioCtx() {
+      if (!soundState.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        soundState.ctx = new AC();
+      }
+      if (soundState.ctx.state === "suspended") {
+        soundState.ctx.resume().catch(() => {});
+      }
+      return soundState.ctx;
+    }
+
+    function scheduleTone(freq, delay, duration, vol = 0.14, type = "triangle") {
+      const ctx = ensureAudioCtx();
+      if (!ctx || !soundState.enabled) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playSfx(kind) {
+      if (!soundState.enabled) return;
+      startBgmLoop();
+      if (kind === "click") {
+        scheduleTone(659.25, 0.0, 0.06, 0.11, "triangle");
+        scheduleTone(880.0, 0.02, 0.06, 0.09, "sine");
+      } else if (kind === "open") {
+        scheduleTone(523.25, 0.0, 0.10, 0.14, "sine");
+        scheduleTone(659.25, 0.06, 0.11, 0.14, "sine");
+        scheduleTone(783.99, 0.12, 0.16, 0.16, "triangle");
+      } else if (kind === "correct") {
+        scheduleTone(523.25, 0.0, 0.12, 0.16, "triangle");
+        scheduleTone(659.25, 0.08, 0.12, 0.16, "triangle");
+        scheduleTone(783.99, 0.16, 0.14, 0.17, "triangle");
+        scheduleTone(1046.5, 0.24, 0.28, 0.20, "sine");
+      } else if (kind === "wrong") {
+        scheduleTone(349.23, 0.0, 0.13, 0.15, "sawtooth");
+        scheduleTone(293.66, 0.11, 0.14, 0.14, "sawtooth");
+        scheduleTone(220.0, 0.23, 0.22, 0.15, "triangle");
+      } else if (kind === "continue") {
+        scheduleTone(493.88, 0.0, 0.09, 0.13, "triangle");
+        scheduleTone(587.33, 0.07, 0.09, 0.14, "triangle");
+        scheduleTone(783.99, 0.14, 0.16, 0.15, "sine");
+      } else if (kind === "victory") {
+        scheduleTone(523.25, 0.0, 0.14, 0.18, "triangle");
+        scheduleTone(659.25, 0.11, 0.14, 0.18, "triangle");
+        scheduleTone(783.99, 0.22, 0.14, 0.18, "triangle");
+        scheduleTone(1046.5, 0.34, 0.22, 0.22, "triangle");
+        scheduleTone(783.99, 0.56, 0.12, 0.16, "triangle");
+        scheduleTone(1046.5, 0.69, 0.42, 0.24, "sine");
+      } else if (kind === "gameover") {
+        scheduleTone(392.0, 0.0, 0.18, 0.15, "sine");
+        scheduleTone(329.63, 0.18, 0.18, 0.15, "sine");
+        scheduleTone(293.66, 0.36, 0.18, 0.15, "sine");
+        scheduleTone(261.63, 0.54, 0.35, 0.16, "triangle");
+      }
+    }
+
+    function startBgmLoop() {
+      if (!soundState.enabled || soundState.bgmTimer) return;
+      ensureAudioCtx();
+      soundState.bgmTimer = setInterval(() => {
+        if (!soundState.enabled || state.paused || document.hidden) return;
+        const idx = soundState.bgmStep % BGM_MELODY.length;
+        scheduleTone(BGM_MELODY[idx], 0, 0.19, 0.045, "sine");
+        if (idx % 2 === 0) {
+          scheduleTone(BGM_BASS[(idx / 2) % BGM_BASS.length], 0, 0.34, 0.035, "triangle");
+        }
+        soundState.bgmStep += 1;
+      }, 220);
+    }
+
+    function stopBgmLoop() {
+      if (soundState.bgmTimer) {
+        clearInterval(soundState.bgmTimer);
+        soundState.bgmTimer = null;
+      }
+    }
+
+    function updateSoundButtonsUi() {
+      const mBtn = document.getElementById("menuSoundBtn");
+      const hBtn = document.getElementById("hudSoundBtn");
+      if (mBtn) {
+        mBtn.className = `sound-toggle-btn ${soundState.enabled ? "on" : "off"}`;
+        mBtn.textContent = soundState.enabled ? "🔊 Suara Aktif" : "🔇 Suara Mati";
+      }
+      if (hBtn) {
+        hBtn.className = `sound-toggle-btn ${soundState.enabled ? "on" : "off"}`;
+        hBtn.textContent = soundState.enabled ? "🔊" : "🔇";
+      }
+    }
+
+    function toggleSound() {
+      soundState.enabled = !soundState.enabled;
+      updateSoundButtonsUi();
+      if (soundState.enabled) {
+        playSfx("click");
+        startBgmLoop();
+      } else {
+        stopBgmLoop();
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest(".btn, .avatar-card, .pack-option, .icon-action-btn, .correct-pill");
+      if (target && target.id !== "btnOpenChallenge" && target.id !== "btnContinue") {
+        playSfx("click");
+      } else {
+        startBgmLoop();
+      }
+    }, true);
+
+    initGuide();
+    updateMenuPackSummary();
+    updateSoundButtonsUi();
+  </script>
+</body>
+</html>
